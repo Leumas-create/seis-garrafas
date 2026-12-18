@@ -21,115 +21,182 @@ const PRECO = 'R$ 27,90';      // tem que ser igual ao da Kiwify
 @font-face{font-family:IS;src:url(fontes/InstrumentSerif.woff2) format("woff2");font-display:swap}
 @font-face{font-family:IS;font-style:italic;src:url(fontes/InstrumentSerif-Italic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:SS;src:url(fontes/SourceSerif4.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--papel:#F5ECDA;--papel2:#E9DCC2;--tinta:#231614;--suave:#6C584E;--fio:#CDBB9C;--carmim:#A32A1C;--noite:#1A0F0E}
+:root{--papel:#F5ECDA;--papel2:#E9DCC2;--tinta:#231614;--suave:#6C584E;--fio:#CDBB9C;--carmim:#A32A1C;--noite:#1A0F0E;--vao:clamp(72px,8.5vw,124px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:18px/1.55 SS,Georgia,serif;color:var(--tinta);background:var(--papel);overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;scrollbar-color:#A32A1C #E9DCC2}
+body{font:19px/1.55 SS,Georgia,serif;color:var(--tinta);background:var(--papel);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-h1,h2,h3{font-family:IS,Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(38px,5vw,60px)}
+h1,h2,h3{font-family:IS,Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(42px,5.1vw,68px)}
 p{text-wrap:pretty}
-.m{width:min(1120px,100% - 44px);margin-inline:auto}
-section{padding:clamp(64px,9vw,116px) 0}
-.lide{font-size:20px;line-height:1.5;max-width:35em;margin-top:18px}
-:focus-visible{outline:3px solid #E0A23C;outline-offset:3px}
+.m{width:min(1160px,100% - 48px);margin-inline:auto}
+section{padding:var(--vao) 0}
+.lide{font-size:21px;line-height:1.5;max-width:31em;margin-top:20px}
+:focus-visible{outline:3px solid #E0A23C;outline-offset:4px}
 
-.comprar{display:inline-block;background:var(--papel);color:var(--tinta);font:600 19px/1.2 SS,Georgia,serif;text-decoration:none;padding:18px 28px;transition:background .15s}
-.comprar:hover{background:#fff}
-.claro .comprar{background:var(--carmim);color:#fff}
-.claro .comprar:hover{background:#861f13}
+.comprar{display:inline-block;background:var(--papel);color:var(--tinta);font:600 20px/1.2 SS,Georgia,serif;text-decoration:none;padding:20px 32px;transition:background .18s,transform .18s}
+.comprar:hover{background:#fff;transform:translateY(-2px)}
+.comprar:active{transform:none}
 
-.heroi{position:relative;background:#B8451F;color:#FFF6E6;min-height:min(820px,92vh);display:flex;align-items:center;padding:56px 0}
-.heroi picture{position:absolute;inset:0}
-.heroi picture img{width:100%;height:100%;object-fit:cover;object-position:right bottom}
-.heroi:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,14,6,.62) 0,rgba(60,14,6,.4) 42%,rgba(60,14,6,0) 64%)}
+/* abertura */
+.heroi{position:relative;background:#7A2412;color:#FFF6E6;min-height:clamp(620px,100svh,980px);display:flex;align-items:center;padding:96px 0 64px}
+.heroi picture{position:absolute;inset:0;overflow:hidden}
+.heroi picture img{width:100%;height:100%;object-fit:cover;object-position:right 62%}
+.heroi:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(74,17,7,.9) 0,rgba(74,17,7,.72) 30%,rgba(74,17,7,.25) 50%,rgba(74,17,7,0) 62%)}
 .heroi .m{position:relative;z-index:1}
-.heroi h1{font-size:clamp(50px,7.2vw,96px);max-width:8.6em;line-height:.96}
-.heroi .txt{max-width:590px}
-.heroi p.l{font-size:21px;line-height:1.48;margin:24px 0 30px;max-width:21em}
-.mini{font-size:16px;margin-top:16px}
+.marca{position:absolute;z-index:2;top:30px;left:0;right:0;font:400 27px/1 IS,Georgia,serif}
+.heroi h1{font-size:clamp(58px,7vw,108px);max-width:6.6em;line-height:.93}
+.heroi p.l{font-size:22px;line-height:1.46;margin:28px 0 34px;max-width:20.5em}
+.mini{font-size:17px;margin-top:18px}
 
-.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,4vw,54px);max-width:600px;grid-area:g}
-.tres button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;font:400 30px/1 IS,Georgia,serif;color:inherit;cursor:pointer;padding:0 0 12px;transition:transform .2s,opacity .3s}
-.tres button img{width:100%;max-width:166px;margin:0 auto 14px}
-.tres button:hover{transform:translateY(-5px)}
-.tres.foi button{opacity:.38;transform:none}
+/* teste da prateleira */
+.teste{display:grid;grid-template:"t g" auto "r g" 1fr/1fr minmax(0,580px);gap:30px 84px}
+.teste .t{grid-area:t;padding-top:48px}
+.resp{grid-area:r;min-height:176px;max-width:29em}
+.resp b{font:400 38px/1.1 IS,Georgia,serif;display:block;margin-bottom:8px;color:var(--carmim)}
+.resp.novo{animation:entra .35s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.tres{grid-area:g;display:grid;grid-template-columns:repeat(3,1fr);position:relative;padding:0 14px}
+.tres:before{content:"";position:absolute;left:0;right:0;bottom:60px;height:14px;background:linear-gradient(#C4552B 0 5px,#7E2C14 5px)}
+.tres button{position:relative;font:400 34px/1 IS,Georgia,serif;height:auto;transition:opacity .3s}
+.tres button img{width:76%;margin:0 auto 32px;transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+.tres button span{display:block;height:42px}
+.tres button:hover img,.tres button.certa img{transform:translateY(-14px)}
+.tres.foi button{opacity:.36}
 .tres.foi button.certa,.tres.foi button.minha{opacity:1}
-.tres.foi button.certa{border-color:var(--carmim)}
-.teste{display:grid;grid-template:"t g" auto "r g" 1fr/1fr minmax(0,560px);gap:36px 72px}
-.teste .t{grid-area:t;align-self:end;padding-top:40px}
-.resp{grid-area:r;min-height:170px;max-width:30em}
-.resp b{font:400 32px/1.1 IS,Georgia,serif;display:block;margin-bottom:8px;color:var(--carmim)}
+.tres.foi button.certa span{color:var(--carmim)}
 
+/* as seis semanas */
 .escura{background:var(--noite);color:var(--papel)}
-.semanas{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 28px;margin-top:52px}
-.semanas img{width:100%}
-.semanas p{margin-top:14px;font-size:17px;line-height:1.45;color:#DCCDB8}
+.semanas{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 32px;margin-top:60px;list-style:none}
+.semanas .arte{position:relative}
+.semanas img{width:100%;aspect-ratio:1.06;object-fit:cover;object-position:center top}
+.semanas .num{position:absolute;left:0;bottom:-10px;font:400 92px/.8 IS,Georgia,serif;color:#F5ECDA}
+.semanas h3{font-size:42px;margin-top:30px}
+.semanas em{font:italic 400 24px/1.2 IS,Georgia,serif;color:#E8B36A;display:block;margin-top:6px}
+.semanas p{margin-top:12px;font-size:18px;line-height:1.48;color:#DCCDB8}
 
-.tira{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x proximity;padding:44px max(22px,calc((100vw - 1120px)/2)) 18px;scrollbar-color:var(--carmim) var(--papel2)}
-.tira figure{flex:0 0 min(74vw,330px);scroll-snap-align:center}
-.tira img{width:100%;outline:1px solid var(--fio)}
-.tira figcaption{margin-top:12px;font-size:17px;line-height:1.42}
+/* páginas por dentro */
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.setas{display:flex;gap:10px;flex:none}
+.setas button{width:58px;height:58px;border:1.5px solid var(--tinta);display:grid;place-items:center;transition:background .18s,color .18s,opacity .18s}
+.setas button:hover{background:var(--tinta);color:var(--papel)}
+.setas button:disabled{opacity:.28;background:none;color:inherit;cursor:default}
+.setas svg{width:24px;height:24px}
+.tira{--lado:max(24px,calc((100% - 1160px)/2));display:flex;gap:30px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--lado);padding:48px var(--lado) 40px;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira figure{flex:0 0 min(78vw,372px);scroll-snap-align:start}
+.pag{display:block;width:100%;cursor:zoom-in;box-shadow:0 1px 2px rgba(60,30,15,.25),0 18px 38px -12px rgba(60,30,15,.4);transition:transform .25s,box-shadow .25s}
+.pag:hover{transform:translateY(-6px);box-shadow:0 1px 2px rgba(60,30,15,.25),0 28px 46px -12px rgba(60,30,15,.5)}
+.pag img{width:100%}
+.tira figcaption{margin-top:22px;font-size:19px;line-height:1.42;max-width:19em}
+.trilho{height:3px;background:var(--fio)}
+.trilho i{display:block;height:100%;width:30%;background:var(--carmim)}
 
-.frase{position:relative;background:var(--noite);color:#FFF6E6;padding:0}
-.frase .fundo{width:100%;height:100%;object-fit:cover;object-position:38% center;position:absolute;inset:0 0 0 auto}
-@media(min-width:821px){.frase .fundo{width:56%}}
-.frase:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(26,15,14) 44%,rgba(26,15,14,0) 58%)}
-.frase .m{position:relative;z-index:1;padding:clamp(76px,11vw,150px) 0}
-.frase .c{max-width:min(500px,100%)}
-.frase blockquote{font:italic 400 clamp(32px,3.9vw,46px)/1.14 IS,Georgia,serif;margin:26px 0}
+dialog{border:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(20,10,9,.9)}
+dialog img{width:min(760px,100% - 48px);margin:32px auto 96px}
+dialog button{position:fixed;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);background:var(--noite);color:var(--papel);font-weight:600;padding:15px 34px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 
-.guia{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
-.guia .fotos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.guia .fotos img{outline:1px solid var(--fio)}
-.guia .fotos img:last-child{margin-top:46px}
+/* a frase */
+.frase{position:relative;background:var(--noite);color:#FFF6E6;padding:0;overflow:hidden}
+.frase .fundo{position:absolute;inset:0 0 0 auto;width:58%;height:100%;object-fit:cover;object-position:60% center}
+.frase:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(26,15,14) 42%,rgba(26,15,14,0) 55%)}
+.frase .m{position:relative;z-index:1;padding:clamp(96px,11vw,168px) 0}
+.frase .c{max-width:min(500px,42vw)}
+.frase blockquote{font:italic 400 clamp(33px,3.3vw,46px)/1.14 IS,Georgia,serif;margin:28px 0;color:#F2C583;text-wrap:balance}
 
-.compra{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:72px;align-items:center}
-.compra .preco{font:400 84px/1 IS,Georgia,serif;margin:24px 0 22px}
-.compra .det{margin-top:26px;max-width:32em}
-.compra .det p+p{margin-top:12px}
+/* guia */
+.guia{display:grid;grid-template-columns:1fr 1.3fr;gap:84px;align-items:center}
+.guia .fotos{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.guia .fotos .pag:last-child{margin-top:64px}
+.guia .fotos .pag{align-self:start}
 
-details{border-top:1px solid var(--fio);padding:20px 0}
+/* compra */
+.caixa{background:#8A2314;color:#FFF6E6}
+.compra{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:96px;align-items:center}
+.compra .capa{width:100%;box-shadow:0 2px 3px rgba(0,0,0,.4),0 36px 60px -14px rgba(30,4,0,.75)}
+.compra .sub{font:italic 400 28px/1.2 IS,Georgia,serif;margin-top:12px}
+.compra .preco{font:400 clamp(84px,8vw,112px)/1 IS,Georgia,serif;margin:30px 0 28px;letter-spacing:-.02em}
+.compra .comprar{padding:22px 46px;font-size:22px}
+.compra .det{margin-top:34px;max-width:29em}
+.compra .det p{padding:14px 0;border-top:1px solid rgba(255,246,230,.28)}
+
+/* dúvidas */
+.duvidas{display:grid;grid-template-columns:1fr 1.7fr;gap:72px}
+.duvidas h2{position:sticky;top:48px;align-self:start}
+details{border-top:1px solid var(--fio)}
 details:last-of-type{border-bottom:1px solid var(--fio)}
-summary{font:400 27px/1.2 IS,Georgia,serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary{font:400 30px/1.15 IS,Georgia,serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;transition:color .15s}
+summary:hover{color:var(--carmim)}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--carmim)}
-details[open] summary:after{content:"–"}
-details p{margin-top:10px;max-width:40em}
-.duvidas{max-width:820px}
-.duvidas h2{margin-bottom:36px}
+summary:after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(var(--carmim),var(--carmim)) center/100% 2px no-repeat,linear-gradient(var(--carmim),var(--carmim)) center/2px 100% no-repeat}
+details[open] summary:after{background-size:100% 2px,0 0}
+details p{padding:0 48px 28px 0;max-width:36em}
 
-footer{background:var(--noite);color:#B9A793;font-size:15px;padding:44px 0 110px}
-footer p+p{margin-top:8px}
+footer{background:var(--noite);color:#C6B5A1;font-size:17px;padding:56px 0 148px}
+footer b{display:block;font:400 32px/1 IS,Georgia,serif;color:var(--papel);margin-bottom:18px}
+footer p+p{margin-top:6px}
 
-.fixa{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--noite);color:var(--papel);display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 22px;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+/* barra de compra: entra depois da abertura e fica até o fim */
+.fixa{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--noite);color:var(--papel);border-top:1px solid #4A302A;padding:12px 0 calc(12px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .28s,visibility .28s}
 .fixa.on{transform:none;visibility:visible}
-.fixa span{font:400 23px/1.1 IS,Georgia,serif}
-.fixa .comprar{padding:13px 18px;font-size:17px;white-space:nowrap}
+.fixa .m{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.fixa span.n{white-space:nowrap;font:400 27px/1.1 IS,Georgia,serif}
+.fixa .comprar{padding:14px 24px;font-size:18px;white-space:nowrap;background:#C23A24;color:#fff}
+.fixa .comprar:hover{background:#D6452D}
 .previa{background:#E0A23C;color:#231614;text-align:center;padding:9px 16px;font-size:16px}
 
-@media(max-width:820px){
-  .heroi{display:block;padding:0;min-height:0;background:#7A2412}
-  .heroi picture{position:static;display:block}
-  .heroi picture img{height:auto;aspect-ratio:1/.82;object-position:center 60%}
+@media(max-width:1200px){.heroi:after{background:linear-gradient(90deg,rgba(74,17,7,.92) 0,rgba(74,17,7,.86) 40%,rgba(74,17,7,0) 62%)}}
+@media(max-width:860px){
+  body{font-size:18px}
+  .lide{font-size:19px;margin-top:14px}
+  .heroi{display:block;padding:0;min-height:0}
+  .heroi picture{position:relative;display:block;inset:auto}
+  .heroi picture img{height:auto;aspect-ratio:1/.78;object-position:center 46%}
+  .heroi picture:after{content:"";position:absolute;inset:55% 0 -1px;background:linear-gradient(rgba(122,36,18,0),#7A2412)}
   .heroi:after{display:none}
-  .heroi .m{padding:32px 0 48px}
-  .heroi p.l{font-size:19px;margin:18px 0 24px}
-  .semanas{grid-template-columns:1fr 1fr;gap:30px 16px}
-  .semanas p{font-size:16px}
-  .teste{grid-template:"t" "g" "r"/1fr;gap:32px}
-  .teste .t{padding-top:0}
-  .guia,.compra{grid-template-columns:1fr;gap:40px}
-  .compra .capa{max-width:250px}
-  .frase .fundo{position:static;height:auto;aspect-ratio:1.15;object-position:78% center}
-  .frase{background:var(--noite)}
-  .frase:after{display:none}
-  .frase .m{padding:36px 0 64px}
+  .marca{top:0;padding:18px 0 40px;background:linear-gradient(rgba(60,14,6,.75),rgba(60,14,6,0))}
+  .marca .m{padding:0}
+  .heroi .m{padding:4px 0 52px}
+  .heroi h1{font-size:clamp(50px,14.4vw,76px)}
+  .heroi p.l{font-size:19px;margin:18px 0 26px;max-width:none}
   .comprar{display:block;text-align:center}
-  .fixa .comprar{display:inline-block}
+  .teste{grid-template:"t" "g" "r"/1fr;gap:34px}
+  .teste .t{padding-top:0}
+  .tres{padding:0 4px;max-width:480px}
+  .tres button img{width:84%}
+  .semanas{grid-template-columns:1fr;gap:0;margin-top:34px}
+  .semanas li{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;padding:20px 0;border-top:1px solid #3B2723}
+  .semanas img{aspect-ratio:.86}
+  .semanas .num{font-size:66px;bottom:-4px;left:6px}
+  .semanas h3{font-size:34px;margin:0}
+  .semanas em{font-size:21px;margin-top:2px}
+  .semanas p{font-size:17px;margin-top:6px;line-height:1.42}
+  .setas{display:none}
+  .tira{gap:20px;padding-top:34px;padding-bottom:32px}
+  .tira figcaption{font-size:18px;margin-top:18px}
+  dialog img{width:680px;max-width:none;margin:0 0 90px}
+  .frase .fundo{position:static;width:100%;height:auto;aspect-ratio:1.12;object-position:66% center}
+  .frase:after{display:none}
+  .frase .m{padding:40px 0 72px}
+  .frase .c{max-width:none}
+  .guia,.compra,.duvidas{grid-template-columns:1fr;gap:44px}
+  .guia .fotos{gap:18px}
+  .guia .fotos .pag:last-child{margin-top:36px}
+  .compra .capa{max-width:270px;margin-inline:auto}
+  .compra .preco{margin:20px 0 22px}
+  .duvidas{gap:30px}.duvidas h2{position:static}
+  summary{font-size:26px;padding:20px 0}
+  details p{padding-right:0}
+  .fixa .comprar{display:inline-block;padding:14px 18px}
+  .fixa span.n{font-size:23px}
+  .fixa .m{gap:12px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:350px){.fixa span.n{display:none}.fixa .comprar{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -140,6 +207,7 @@ footer p+p{margin-top:8px}
     <source media="(max-width:820px)" srcset="img/heroi_cel.jpg">
     <img src="img/heroi.jpg" width="2000" height="1125" alt="Dom Vinho, de smoking, escolhendo uma garrafa numa prateleira enorme" fetchpriority="high">
   </picture>
+  <div class="marca"><div class="m">Dom Vinho</div></div>
   <div class="m"><div class="txt">
     <h1>Seis garrafas até você saber do que gosta</h1>
     <p class="l">Você para na frente da prateleira, olha um monte de rótulo e leva o de sempre. Este livro te acompanha por seis semanas, com um vinho em cada uma. No fim, você chega na loja e sabe o que pedir.</p>
@@ -152,11 +220,11 @@ footer p+p{margin-top:8px}
 <section class="claro" id="teste">
   <div class="m teste">
     <div class="t"><h2>Qual delas é a mais doce?</h2>
-    <p class="lide">Este exercício está na página 14. Olhe os rótulos e toque na garrafa que você acha.</p></div>
+    <p class="lide">É o exercício da página 14. Leia os rótulos e toque na garrafa que você acha.</p></div>
     <div class="tres" id="tres">
-      <button type="button" data-g="A" aria-label="Garrafa A, Cabernet Sauvignon, tinto fino seco"><img src="img/garrafa_A.jpg" width="332" height="904" alt="">A</button>
-      <button type="button" data-g="B" aria-label="Garrafa B, Tinto de Mesa, suave"><img src="img/garrafa_B.jpg" width="332" height="904" alt="">B</button>
-      <button type="button" data-g="C" aria-label="Garrafa C, Merlot, tinto fino meio seco"><img src="img/garrafa_C.jpg" width="332" height="904" alt="">C</button>
+      <button type="button" data-g="A" aria-label="Garrafa A, Cabernet Sauvignon, tinto fino seco"><img src="img/garrafa_A.png" width="300" height="876" alt=""><span>A</span></button>
+      <button type="button" data-g="B" aria-label="Garrafa B, Tinto de Mesa, suave"><img src="img/garrafa_B.png" width="300" height="876" alt=""><span>B</span></button>
+      <button type="button" data-g="C" aria-label="Garrafa C, Merlot, tinto fino meio seco"><img src="img/garrafa_C.png" width="300" height="876" alt=""><span>C</span></button>
     </div>
     <div class="resp" id="resp" aria-live="polite"></div>
   </div>
@@ -166,30 +234,37 @@ footer p+p{margin-top:8px}
   <div class="m">
     <h2>Cada garrafa te ensina uma palavra</h2>
     <p class="lide">A primeira é o vinho que você já toma. As outras você compra no mercado, uma por semana, do preço que couber no seu bolso.</p>
-    <div class="semanas">
-      <div><img loading="lazy" src="img/p008.jpg" width="864" height="1296" alt="Abertura da semana 1, Doçura"><p>O seu vinho de sempre. Ele vira a régua para medir os outros.</p></div>
-      <div><img loading="lazy" src="img/p021.jpg" width="864" height="1296" alt="Abertura da semana 2, Acidez"><p>Um Sauvignon Blanc bem gelado, que faz a boca encher de água.</p></div>
-      <div><img loading="lazy" src="img/p034.jpg" width="864" height="1296" alt="Abertura da semana 3, Fruta"><p>Um Pinot Noir. Nessa semana quem trabalha é o nariz.</p></div>
-      <div><img loading="lazy" src="img/p049.jpg" width="864" height="1296" alt="Abertura da semana 4, Corpo"><p>Um Malbec, que pesa na língua. Você compara com água e com leite.</p></div>
-      <div><img loading="lazy" src="img/p062.jpg" width="864" height="1296" alt="Abertura da semana 5, Tanino"><p>Um Tannat, que prende a boca. Esse você só abre com carne.</p></div>
-      <div><img loading="lazy" src="img/p075.jpg" width="864" height="1296" alt="Abertura da semana 6, Madeira"><p>Um vinho de barrica, com cheiro de baunilha que ninguém colocou lá.</p></div>
-    </div>
+    <ol class="semanas">
+      <li><div class="arte"><img loading="lazy" src="img/semana1.jpg" width="860" height="812" alt=""><span class="num" aria-hidden="true">1</span></div><div><h3>Doçura</h3><em>O seu vinho de sempre</em><p>Você começa pelo que já toma. Ele vira a régua para medir os outros.</p></div></li>
+      <li><div class="arte"><img loading="lazy" src="img/semana2.jpg" width="860" height="812" alt=""><span class="num" aria-hidden="true">2</span></div><div><h3>Acidez</h3><em>Sauvignon Blanc</em><p>Um branco bem gelado. A boca enche de água antes do segundo gole.</p></div></li>
+      <li><div class="arte"><img loading="lazy" src="img/semana3.jpg" width="860" height="812" alt=""><span class="num" aria-hidden="true">3</span></div><div><h3>Fruta</h3><em>Pinot Noir</em><p>Cheira a morango, e ninguém pôs morango ali. Quem trabalha é o nariz.</p></div></li>
+      <li><div class="arte"><img loading="lazy" src="img/semana4.jpg" width="860" height="812" alt=""><span class="num" aria-hidden="true">4</span></div><div><h3>Corpo</h3><em>Malbec</em><p>Tem vinho que pesa na língua. Você compara com água e com leite.</p></div></li>
+      <li><div class="arte"><img loading="lazy" src="img/semana5.jpg" width="860" height="812" alt=""><span class="num" aria-hidden="true">5</span></div><div><h3>Tanino</h3><em>Tannat</em><p>É o que prende a boca, feito banana verde. Esse você só abre com carne.</p></div></li>
+      <li><div class="arte"><img loading="lazy" src="img/semana6.jpg" width="860" height="812" alt=""><span class="num" aria-hidden="true">6</span></div><div><h3>Madeira</h3><em>Um vinho de barrica</em><p>Tem cheiro de baunilha e de café. Você descobre de onde eles vêm.</p></div></li>
+    </ol>
   </div>
 </section>
 
-<section class="claro" id="dentro" style="padding-bottom:clamp(48px,6vw,80px)">
+<section class="claro" id="dentro">
   <div class="m">
-    <h2>Uma semana por dentro</h2>
-    <p class="lide">Estas são páginas da semana 2. Você lê uns dez minutos antes de comprar, e depois prova com o livro aberto do lado da taça.</p>
+    <div class="cab">
+      <div><h2>Uma semana por dentro</h2>
+      <p class="lide">Estas são páginas da semana 2. Você lê uns dez minutos antes de comprar, e depois prova com o livro aberto do lado da taça. Toque numa página para ampliar.</p></div>
+      <div class="setas">
+        <button type="button" id="ant" aria-label="Páginas anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="prox" aria-label="Próximas páginas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
   </div>
-  <div class="tira" tabindex="0" role="region" aria-label="Páginas da semana 2">
-    <figure><img loading="lazy" src="img/p022.jpg" width="864" height="1296" alt="Página 22, Você nem bebeu, e a água veio"><figcaption>Começa pelo que acontece na sua boca, e por quê.</figcaption></figure>
-    <figure><img loading="lazy" src="img/p023.jpg" width="864" height="1296" alt="Página 23, Branca, com um filho tinto"><figcaption>A uva, numa prancha pintada em Paris há mais de cem anos.</figcaption></figure>
-    <figure><img loading="lazy" src="img/p027.jpg" width="864" height="1296" alt="Página 27, Qual destas você leva?"><figcaption>Um treino de prateleira, com a frase pronta para o vendedor.</figcaption></figure>
-    <figure><img loading="lazy" src="img/p029.jpg" width="864" height="1296" alt="Página 29, Dois dedos, três perguntas"><figcaption>A prova, passo a passo.</figcaption></figure>
-    <figure><img loading="lazy" src="img/p030.jpg" width="864" height="1296" alt="Página 30, Tire a acidez do caminho"><figcaption>Um teste com queijo e chocolate. O vinho muda de gosto na sua frente.</figcaption></figure>
-    <figure><img loading="lazy" src="img/p032.jpg" width="864" height="1296" alt="Página 32, caderno do Sauvignon Blanc"><figcaption>O caderno, que você preenche no próprio PDF ou imprime.</figcaption></figure>
+  <div class="tira" id="tira" tabindex="0" role="region" aria-label="Páginas da semana 2">
+    <figure><button type="button" class="pag"><img loading="lazy" src="img/p022.jpg" width="864" height="1296" alt="Página 22, Você nem bebeu, e a água veio"></button><figcaption>Começa pelo que acontece na sua boca, e por quê.</figcaption></figure>
+    <figure><button type="button" class="pag"><img loading="lazy" src="img/p023.jpg" width="864" height="1296" alt="Página 23, Branca, com um filho tinto"></button><figcaption>A uva, numa prancha pintada em Paris há mais de cem anos.</figcaption></figure>
+    <figure><button type="button" class="pag"><img loading="lazy" src="img/p027.jpg" width="864" height="1296" alt="Página 27, Qual destas você leva?"></button><figcaption>Um treino de prateleira, com a frase pronta para o vendedor.</figcaption></figure>
+    <figure><button type="button" class="pag"><img loading="lazy" src="img/p029.jpg" width="864" height="1296" alt="Página 29, Dois dedos, três perguntas"></button><figcaption>A prova, passo a passo.</figcaption></figure>
+    <figure><button type="button" class="pag"><img loading="lazy" src="img/p030.jpg" width="864" height="1296" alt="Página 30, Tire a acidez do caminho"></button><figcaption>Um teste com queijo e chocolate. O vinho muda de gosto na sua frente.</figcaption></figure>
+    <figure><button type="button" class="pag"><img loading="lazy" src="img/p032.jpg" width="864" height="1296" alt="Página 32, caderno do Sauvignon Blanc"></button><figcaption>O caderno, que você preenche no próprio PDF ou imprime.</figcaption></figure>
   </div>
+  <div class="m"><div class="trilho" aria-hidden="true"><i id="pos"></i></div></div>
 </section>
 
 <section class="frase">
@@ -208,17 +283,18 @@ footer p+p{margin-top:8px}
       <p class="lide">As últimas páginas são um guia de consulta. Tem o vinho para o que está na panela, o que fazer quando o garçom te serve um dedo e espera, e como saber se a garrafa estragou.</p>
     </div>
     <div class="fotos">
-      <img loading="lazy" src="img/p100.jpg" width="864" height="1296" alt="Página 100, o vinho para cada prato">
-      <img loading="lazy" src="img/p101.jpg" width="864" height="1296" alt="Página 101, o que fazer no restaurante">
+      <button type="button" class="pag"><img loading="lazy" src="img/p100.jpg" width="864" height="1296" alt="Página 100, o vinho para cada prato"></button>
+      <button type="button" class="pag"><img loading="lazy" src="img/p101.jpg" width="864" height="1296" alt="Página 101, o que fazer no restaurante"></button>
     </div>
   </div>
 </section>
 
-<section class="escura" id="comprar">
+<section class="caixa" id="comprar">
   <div class="m compra">
     <img class="capa" loading="lazy" src="img/p001.jpg" width="864" height="1296" alt="Capa do livro Seis Garrafas">
     <div>
       <h2>Seis Garrafas</h2>
+      <p class="sub">Livro digital, 108 páginas, com caderno para preencher</p>
       <p class="preco" data-preco>R$ 27,90</p>
       <a class="comprar" data-compra href="#comprar">Comprar agora</a>
       <div class="det">
@@ -233,6 +309,7 @@ footer p+p{margin-top:8px}
 <section class="claro">
   <div class="m duvidas">
     <h2>Antes de comprar</h2>
+    <div>
     <details><summary>Preciso entender alguma coisa de vinho?</summary><p>Não. O livro começa pelo vinho que você já toma e explica cada palavra na semana em que ela aparece.</p></details>
     <details><summary>Vou gastar muito com as garrafas?</summary><p>Você escolhe o teto antes de sair de casa. Um vinho simples da uva certa ensina mais que um caro da uva errada. O Pinot Noir e o vinho com barrica costumam custar um pouco mais.</p></details>
     <details><summary>E se eu não achar o vinho da semana?</summary><p>Cada semana traz um plano B. Se não tiver Sauvignon Blanc, por exemplo, serve um Vinho Verde branco.</p></details>
@@ -240,16 +317,20 @@ footer p+p{margin-top:8px}
     <details><summary>Dá para ler no celular?</summary><p>Dá. Para escrever no caderno, baixe o arquivo e abra num leitor de PDF que preencha formulários, como o Adobe Acrobat Reader. Se preferir papel, imprima só as páginas do caderno.</p></details>
     <details><summary>Quem é o Dom Vinho?</summary><p>É o personagem do canal Dom Vinho, no YouTube. Ele é um desenho, e os estudos e as fontes que usamos estão listados na última parte do livro.</p></details>
     <details><summary>Como funciona a devolução?</summary><p>Você tem 7 dias, a partir da compra, para pedir o reembolso pela própria Kiwify. O valor volta inteiro.</p></details>
+    </div>
   </div>
 </section>
 </main>
 
 <footer><div class="m">
+  <b>Dom Vinho</b>
   <p>Livro para maiores de 18 anos. Beba com moderação e, se beber, não dirija.</p>
-  <p>Pagamento processado pela Kiwify. Dom Vinho.</p>
+  <p>Pagamento processado pela Kiwify.</p>
 </div></footer>
 
-<div class="fixa" id="fixa"><span>Seis Garrafas</span><a class="comprar" data-compra href="#comprar">Comprar por <span style="font:inherit" data-preco>R$ 27,90</span></a></div>
+<div class="fixa" id="fixa"><div class="m"><span class="n">Seis Garrafas</span><a class="comprar" data-compra href="#comprar">Comprar por <span data-preco>R$ 27,90</span></a></div></div>
+
+<dialog id="zoom" aria-label="Página ampliada"><button type="button" id="fecha">Fechar</button><img alt=""></dialog>
 
 <script>
 document.querySelectorAll('[data-preco]').forEach(e => e.textContent = PRECO);
@@ -270,13 +351,29 @@ tres.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   tres.classList.add('foi');
   tres.querySelectorAll('button').forEach(x => { x.classList.toggle('certa', x.dataset.g === 'B'); x.classList.toggle('minha', x === b); });
+  resp.classList.remove('novo'); void resp.offsetWidth; resp.classList.add('novo');
   resp.innerHTML = '<b>' + (b.dataset.g === 'B' ? 'Isso mesmo, é a B.' : 'É a B.') + '</b>' + texto[b.dataset.g];
 });
 
-// barra de compra: aparece depois da abertura e some quando o botão principal está na tela
-const fixa = document.getElementById('fixa'), vis = new Set();
-const io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? vis.add(x.target) : vis.delete(x.target)); fixa.classList.toggle('on', !vis.size); });
-io.observe(document.getElementById('topo')); io.observe(document.getElementById('comprar'));
+// barra de compra: entra quando a abertura sai da tela e não some mais até voltar ao topo
+const fixa = document.getElementById('fixa');
+new IntersectionObserver(([x]) => fixa.classList.toggle('on', !x.isIntersecting)).observe(document.getElementById('topo'));
+
+// páginas: setas e indicador de posição
+const tira = document.getElementById('tira'), pos = document.getElementById('pos'), ant = document.getElementById('ant'), prox = document.getElementById('prox');
+const mede = () => {
+  const max = tira.scrollWidth - tira.clientWidth, larg = tira.clientWidth / tira.scrollWidth * 100, f = max > 0 ? tira.scrollLeft / max : 0;
+  pos.style.width = larg + '%'; pos.style.marginLeft = f * (100 - larg) + '%';
+  ant.disabled = f < .01; prox.disabled = f > .99;
+};
+const anda = d => tira.scrollBy({ left: d * (tira.querySelector('figure').offsetWidth + 30) * 2, behavior: 'smooth' });
+ant.onclick = () => anda(-1); prox.onclick = () => anda(1);
+tira.addEventListener('scroll', mede, { passive: true }); addEventListener('resize', mede); mede();
+
+// ampliar página
+const zoom = document.getElementById('zoom'), grande = zoom.querySelector('img');
+document.querySelectorAll('.pag').forEach(b => b.onclick = () => { const i = b.querySelector('img'); grande.src = i.src; grande.alt = i.alt; zoom.showModal(); zoom.scrollTo(0, 0); });
+zoom.addEventListener('click', e => { if (e.target !== grande) zoom.close(); });
 </script>
 </body>
 </html>
